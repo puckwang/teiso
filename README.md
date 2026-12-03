@@ -22,10 +22,10 @@ teiso 是一組 agent skill，讓 coding agent 以專案文件為依據開發：
 | `teiso:canon` | 憲法與指南，其餘 skill 開始前先載入 |
 | `teiso:init` | 把專案導入 teiso，可重複執行 |
 | `teiso:amend` | 把需求寫進專案文件 |
-| `teiso:write-docs` | 撰寫文件：選範本、決定章節、寫得精簡 |
+| `teiso:write-docs` | 撰寫文件：選範本、決定章節、寫得白話精簡 |
 | `teiso:build` | 依文件實作 code 與測試 |
 | `teiso:verify` | 合併前檢查文件與實作是否一致 |
-| `teiso:tidy` | 整理文件結構，不改變內容 |
+| `teiso:tidy` | 整理文件的結構與文字，不改變內容 |
 | `teiso:adr` | 記錄決策理由與被捨棄的替代方案 |
 
 ## 流程
