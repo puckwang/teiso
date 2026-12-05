@@ -4,22 +4,33 @@
 
 1. 本文件的所有規則，違反規則的 PR 不得合併。
 2. `docs/`：目前沒有；框架自身的設計文件日後放在這裡。
+3. `skills/canon/`：teiso 的憲法 (`SKILL.md`) 與指南 (`guide.md`)，其餘 skill 都以它為準。
 
 ## Active Technologies
 
 - Markdown：Agent Skills 格式的 `SKILL.md` (YAML frontmatter＋內文)
-- Claude Code plugin
+- Claude Code plugin：manifest 在 `.claude-plugin/plugin.json`，版本 0.1.0
 
 ## Project Structure
 
 | 路徑 | 內容 |
 |---|---|
-| `README.md` | 框架介紹 |
+| `README.md` | 框架介紹、skill 表、安裝方式 |
+| `.claude-plugin/plugin.json` | plugin manifest |
+| `.claude-plugin/marketplace.json` | marketplace 設定，讓 repo 可以直接安裝 |
+| `skills/canon/` | 憲法 (`SKILL.md`) 與指南 (`guide.md`) |
+| `skills/write-docs/` | 撰寫文件的 skill：自寫範本 (`templates/`) 與 The Good Docs Project 的原檔 (`good-docs/`) |
+| `skills/<名稱>/SKILL.md` | 其餘 skill：`init`、`amend`、`write-docs`、`build`、`verify`、`tidy`、`adr` |
 | `LICENSE` | Apache-2.0 授權條款 |
 
 ## Commands
 
-目前沒有建置、測試或 lint 指令。
+| 用途 | 指令 |
+|---|---|
+| 驗證 plugin manifest 與 skill | `claude plugin validate .` |
+| 本機載入試用 | `claude --plugin-dir .` |
+
+沒有建置或 lint 指令。
 
 ## Rules
 
@@ -30,6 +41,7 @@
 - `SKILL.md` 保持精簡：一事一處、表格優先，刪掉後讀者沒有損失的句子就刪。
 - 修改憲法條文需經使用者核准，在 PR 描述的「待核准」段落列出。
 - 新增、移除或改名 skill 時，同步更新 `README.md` 的 skill 表。
+- `skills/write-docs/good-docs/` 是上游原檔，不可修改；更新依該目錄的 `SOURCE.md`。
 
 ### 溝通
 

@@ -1,0 +1,15 @@
+{
+  "name": "teiso",
+  "description": "teiso：以文件驅動開發的 skill 集",
+  "owner": {
+    "name": "Puck",
+    "url": "https://github.com/puckwang"
+  },
+  "plugins": [
+    {
+      "name": "teiso",
+      "source": "./",
+      "description": "以文件驅動開發的 skill 集：專案文件是實作的依據，主分支上的文件永遠等於實作"
+    }
+  ]
+}
