@@ -21,6 +21,7 @@ teiso 是一組 agent skill，讓 coding agent 以專案文件為依據開發：
 |---|---|
 | `teiso:canon` | 憲法與指南，其餘 skill 開始前先載入 |
 | `teiso:init` | 把專案導入 teiso，可重複執行 |
+| `teiso:propose` | 動手前說明要做什麼並請開發者核准，也可用來審查方案 |
 | `teiso:amend` | 把需求寫進專案文件 |
 | `teiso:write-docs` | 撰寫文件：選範本、決定章節、寫得白話精簡 |
 | `teiso:build` | 依文件實作 code 與測試 |
@@ -37,6 +38,8 @@ teiso 是一組 agent skill，讓 coding agent 以專案文件為依據開發：
 事後審查：amend ─▶ build ─▶ verify ─▶ 人類審文件與 code ─▶ 合併
 ```
 
+變更涉及架構或有兩種以上合理作法時，`amend` 之前先走 `propose`：開發者確認設計後才改文件。
+
 修 bug、重構、勘誤與整理文件的路徑見[指南的「流程」](skills/canon/guide.md#流程)。
 
 ## 安裝
@@ -48,6 +51,16 @@ teiso 是一組 agent skill，讓 coding agent 以專案文件為依據開發：
 ```
 
 接著在要導入的專案中執行 `/teiso:init`。
+
+### 建議搭配
+
+teiso 不依賴其他 plugin。下列 plugin 有裝時會一併使用，沒裝也能運作：
+
+| plugin | 用途 | 安裝 |
+|---|---|---|
+| [`concise`](https://github.com/puckwang/puck-orbit/tree/master/plugins/concise) | 把文件寫得簡單扼要：哪些字該刪、哪些內容不能刪 | `/plugin install concise@puck-orbit` |
+
+專案有自己的寫作規則時，以專案的規則為準。
 
 ## 導入後專案會多出什麼
 
