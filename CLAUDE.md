@@ -9,20 +9,21 @@
 ## Active Technologies
 
 - Markdown：Agent Skills 格式的 `SKILL.md` (YAML frontmatter＋內文)
-- Claude Code plugin：manifest 在 `.claude-plugin/plugin.json`，版本 0.2.0
+- Claude Code plugin：manifest 在 `.claude-plugin/plugin.json`，版本 0.3.0；經 marketplace `puckwang/puck-orbit` 發布，升版時同步更新該處的版本
 
 ## Project Structure
 
 | 路徑 | 內容 |
 |---|---|
-| `README.md` | 框架介紹、skill 表、安裝方式 |
+| `README.md`、`README.zh-tw.md` | 框架介紹、skill 表、安裝方式 (英文、台灣中文，內容需一致) |
 | `.claude-plugin/plugin.json` | plugin manifest |
-| `.claude-plugin/marketplace.json` | marketplace 設定，讓 repo 可以直接安裝 |
 | `skills/canon/` | 憲法 (`SKILL.md`) 與指南 (`guide.md`) |
 | `skills/write-docs/` | 撰寫文件的 skill：自寫範本 (`templates/`) 與 The Good Docs Project 的原檔 (`good-docs/`) |
 | `skills/propose/` | 提案的 skill：範本 (`template.md`) 與範例 (`example.md`) |
 | `skills/<名稱>/SKILL.md` | 其餘 skill：`init`、`amend`、`write-docs`、`build`、`verify`、`tidy`、`adr` |
-| `LICENSE` | Apache-2.0 授權條款 |
+| `CHANGELOG.md`、`CHANGELOG.zh-tw.md` | 各版本的變更 (英文、台灣中文，內容需一致) |
+| `RELEASING.md` | 發佈新版本的步驟 |
+| `LICENSE`、`NOTICE` | Apache-2.0 授權條款與著作權聲明 |
 
 ## Commands
 
@@ -41,7 +42,8 @@
 - skill 之間以名稱 (`teiso:<名稱>`) 互相引用，不依賴其他 skill 的檔案路徑。
 - `SKILL.md` 保持精簡：一事一處、表格優先，刪掉後讀者沒有損失的句子就刪。
 - 修改憲法條文需經使用者核准，在 PR 描述的「待核准」段落列出。
-- 新增、移除或改名 skill 時，同步更新 `README.md` 的 skill 表。
+- 新增、移除或改名 skill 時，同步更新 `README.md` 與 `README.zh-tw.md` 的 skill 表。
+- 影響使用者的變更，在兩份 CHANGELOG 的 `[Unreleased]` 加條目；發佈依 `RELEASING.md`。
 - `skills/write-docs/good-docs/` 是上游原檔，不可修改；更新依該目錄的 `SOURCE.md`。
 
 ### 溝通

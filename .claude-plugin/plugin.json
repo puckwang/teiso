@@ -1,9 +1,9 @@
 {
   "name": "teiso",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "以文件驅動開發的 skill 集：專案文件是實作的依據，主分支上的文件永遠等於實作",
   "author": {
-    "name": "Puck",
+    "name": "Puck Wang",
     "url": "https://github.com/puckwang"
   },
   "repository": "https://github.com/puckwang/teiso",
