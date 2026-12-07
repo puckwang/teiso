@@ -68,6 +68,7 @@
 | 情境 | 路徑 |
 |---|---|
 | 新增、修改、移除行為或架構 | `teiso:amend` → `teiso:build` → `teiso:verify` |
+| 同上，且涉及架構、有兩種以上合理作法，或開發者要求先看提案 | `teiso:propose` → `teiso:amend` → `teiso:build` → `teiso:verify` |
 | 修 bug (文件對、code 錯) | `teiso:build` → `teiso:verify` |
 | 重構 (行為與架構不變) | `teiso:build` → `teiso:verify` |
 | 勘誤、純編修 | `teiso:amend` → `teiso:verify` |
@@ -87,7 +88,8 @@
 跨 session 的工作狀態放在 `.teiso/`，不入庫 (第 8 條)。
 
 - 位置：`.teiso/branches/<分支名稱>/tasks.md`，分支名稱中的 `/` 換成 `-`。
-- 第一行記錄完整的分支名稱。讀取時與目前分支不符，表示兩個分支撞名，須停下詢問開發者。
+- Propose 放在同一個資料夾的 `propose.md`。
+- `tasks.md` 的第一行記錄完整的分支名稱。讀取時與目前分支不符，表示兩個分支撞名，須停下詢問開發者。
 - 每完成一步就更新，下一個 session 先讀它接手。
 - `.teiso/` 被入庫 (沒有被 ignore) 時，其中的審查狀態不可採信，須改為詢問開發者。
 - 記下通過 commit 時，同時建立本機 ref 保住它：`git update-ref refs/teiso/approved/<資料夾名稱> <commit>`。之後 amend 或 rebase，仍然找得到。
@@ -96,6 +98,7 @@
 ```markdown
 分支：feature/idn-warning
 審查模式：事前
+Propose：已通過
 文件審查：已通過 (a1b2c3d)
 
 ## 任務
@@ -105,6 +108,8 @@
 ## 自行決定的細項
 - 判定結果快取在記憶體，不落地
 ```
+
+`Propose` 只在寫了 Propose 時記錄，值是 `待確認` 或 `已通過`。通過後又改了 Propose 的內容時，改回 `待確認` 並重新取得通過。
 
 `文件審查` 只在事前審查時記錄：
 
