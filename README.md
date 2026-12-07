@@ -1,76 +1,81 @@
 # teiso
 
-定礎 (ていそ)：建築動工時安放基石，往後的結構都對著它來蓋。
+English | [台灣中文](README.zh-tw.md)
 
-teiso 是一組 agent skill，讓 coding agent 以專案文件為依據開發：先改文件，再依文件實作，合併前檢查兩者一致。目標是不懂專案的人只看文件就能理解專案，不必讀程式。
+*Teiso* (定礎, ていそ) is the laying of a cornerstone: everything built afterwards is aligned to it.
 
-## 核心規則
+teiso is a set of Claude Code agent skills for docs-driven development: the coding agent changes the project docs first, implements against them, and checks that docs and code agree before merging. The goal is that someone new to the project can understand it from the docs alone, without reading the code.
 
-| 規則 | 意思 |
+> This is a personal project. It is not an official Anthropic project.
+
+> The skills, and the docs and messages they produce, are written in Traditional Chinese (Taiwan).
+
+## Quick start
+
+```text
+/plugin marketplace add puckwang/puck-orbit
+/plugin install teiso@puck-orbit
+```
+
+To update, run `/plugin update teiso@puck-orbit`. See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+
+Run `/teiso:init` in the project you want to adopt teiso, then describe changes as usual; the agent follows the [workflow](#workflow), updating the docs before the code.
+
+## Core rules
+
+| Rule | Meaning |
 |---|---|
-| 文件即憲法 | code 不得抵觸專案文件 |
-| 永遠一致 | 主分支上的文件永遠等於實作；改一邊，另一邊在同一個分支內跟著改 |
-| 沒有另一套 spec | 需求直接改進專案文件 (`README.md`、`docs/`)，人類與 agent 讀同一份 |
-| 精簡 | 一事一處、圖表優先，只寫現況 |
+| Docs are the constitution | Code must not contradict the project docs |
+| Always in sync | On the main branch the docs always match the implementation; when one side changes, the other changes on the same branch |
+| No separate spec | Requirements go straight into the project docs (`README.md`, `docs/`); humans and agents read the same files |
+| Concise | One fact in one place, tables and diagrams first, current state only |
 
-完整條文見[憲法](skills/canon/SKILL.md)，作法見[指南](skills/canon/guide.md)。
+See the [constitution](skills/canon/SKILL.md) for the full text and the [guide](skills/canon/guide.md) for practice.
+
+## Workflow
+
+The developer picks a review mode for each change:
+
+```text
+Review first: amend ─▶ human reviews docs ─▶ build ─▶ verify ─▶ merge
+Review after: amend ─▶ build ─▶ verify ─▶ human reviews docs and code ─▶ merge
+```
+
+When a change touches the architecture or has more than one reasonable approach, `propose` runs before `amend`: the developer approves the design before the docs change. Paths for bug fixes, refactoring, corrections and doc cleanup are in the guide's [流程 (workflow)](skills/canon/guide.md#流程) section.
 
 ## Skills
 
-| skill | 用途 |
+| Skill | Purpose |
 |---|---|
-| `teiso:canon` | 憲法與指南，其餘 skill 開始前先載入 |
-| `teiso:init` | 把專案導入 teiso，可重複執行 |
-| `teiso:propose` | 動手前說明要做什麼並請開發者核准，也可用來審查方案 |
-| `teiso:amend` | 把需求寫進專案文件 |
-| `teiso:write-docs` | 撰寫文件：選範本、決定章節、寫得白話精簡 |
-| `teiso:build` | 依文件實作 code 與測試 |
-| `teiso:verify` | 合併前檢查文件與實作是否一致 |
-| `teiso:tidy` | 整理文件的結構與文字，不改變內容 |
-| `teiso:adr` | 記錄決策理由與被捨棄的替代方案 |
+| `teiso:canon` | The constitution and guide; loaded before every other skill |
+| `teiso:init` | Adopts teiso in a project; safe to re-run |
+| `teiso:propose` | Explains the plan and asks the developer to approve it; also reviews a proposal |
+| `teiso:amend` | Writes a requirement into the project docs |
+| `teiso:write-docs` | Writes docs: picks a template and sections, keeps the prose plain and short |
+| `teiso:build` | Implements code and tests from the docs |
+| `teiso:verify` | Checks that docs and implementation agree before merging |
+| `teiso:tidy` | Restructures and edits docs without changing what they say |
+| `teiso:adr` | Records the reasons for a decision and the rejected alternatives |
 
-## 流程
+## What adoption adds to a project
 
-每次變更由開發者選擇審查模式：
+| Item | Description |
+|---|---|
+| One marker line in the agent instruction file | In `CLAUDE.md` or `AGENTS.md`, stating that the project uses teiso |
+| `.teiso/` | Scratch space shared across sessions; added to `.gitignore`, never committed |
 
-```
-事前審查：amend ─▶ 人類審文件 ─▶ build ─▶ verify ─▶ 合併
-事後審查：amend ─▶ build ─▶ verify ─▶ 人類審文件與 code ─▶ 合併
-```
+`init` creates no `docs/` or empty placeholder docs, and adds no docs to an existing project retroactively; docs grow with each change. The recommended doc layout is in the guide's [專案文件架構 (project doc layout)](skills/canon/guide.md#專案文件架構) section; templates and writing rules are in [`teiso:write-docs`](skills/write-docs/SKILL.md).
 
-變更涉及架構或有兩種以上合理作法時，`amend` 之前先走 `propose`：開發者確認設計後才改文件。
+## Works well with
 
-修 bug、重構、勘誤與整理文件的路徑見[指南的「流程」](skills/canon/guide.md#流程)。
+teiso depends on no other plugin. It uses these when installed and works without them:
 
-## 安裝
-
-在 Claude Code 中執行 (需 2.1.275 以上)：
-
-```
-/plugin install teiso --marketplace puckwang/teiso
-```
-
-接著在要導入的專案中執行 `/teiso:init`。
-
-### 建議搭配
-
-teiso 不依賴其他 plugin。下列 plugin 有裝時會一併使用，沒裝也能運作：
-
-| plugin | 用途 | 安裝 |
+| Plugin | Purpose | Install |
 |---|---|---|
-| [`concise`](https://github.com/puckwang/puck-orbit/tree/master/plugins/concise) | 把文件寫得簡單扼要：哪些字該刪、哪些內容不能刪 | `/plugin install concise@puck-orbit` |
+| [`concise`](https://github.com/puckwang/puck-orbit/tree/master/plugins/concise) | Keeps docs short: what to cut and what must stay | `/plugin install concise@puck-orbit` |
 
-專案有自己的寫作規則時，以專案的規則為準。
+A project's own writing rules take precedence.
 
-## 導入後專案會多出什麼
+## License
 
-| 項目 | 說明 |
-|---|---|
-| agent 指令檔中的一行標記 | 寫在 `CLAUDE.md` 或 `AGENTS.md`，表示專案採用 teiso |
-| `.teiso/` | 跨 session 的工作暫存，已加入 `.gitignore`，不入庫 |
-
-專案文件的建議架構見[指南的「專案文件架構」](skills/canon/guide.md#專案文件架構)，範本與寫法見 [`teiso:write-docs`](skills/write-docs/SKILL.md)，其中一部分範本來自 [The Good Docs Project](skills/write-docs/good-docs/SOURCE.md)。
-
-## 授權
-
-[Apache-2.0](LICENSE)。`skills/write-docs/good-docs/` 下的檔案來自 The Good Docs Project，採 [MIT No Attribution](skills/write-docs/good-docs/LICENSE)。
+[Apache-2.0](LICENSE). Files under `skills/write-docs/good-docs/` come from [The Good Docs Project](skills/write-docs/good-docs/SOURCE.md) under [MIT No Attribution](skills/write-docs/good-docs/LICENSE).
