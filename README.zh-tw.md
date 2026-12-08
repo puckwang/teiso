@@ -35,8 +35,8 @@ teiso 是一組 Claude Code 的 agent skill，讓 coding agent 以專案文件�
 每次變更由開發者選擇審查模式：
 
 ```text
-事前審查：amend ─▶ 人類審文件 ─▶ build ─▶ verify ─▶ 合併
-事後審查：amend ─▶ build ─▶ verify ─▶ 人類審文件與 code ─▶ 合併
+事前審查：amend ─▶ 人類審文件 ─▶ plan ─▶ build ─▶ verify ─▶ 合併
+事後審查：amend ─▶ plan ─▶ build ─▶ verify ─▶ 人類審文件與 code ─▶ 合併
 ```
 
 變更涉及架構或有兩種以上合理作法時，`amend` 之前先走 `propose`：開發者確認設計後才改文件。修 bug、重構、勘誤與整理文件的路徑見[指南的「流程」](skills/canon/guide.md#流程)。
@@ -50,7 +50,8 @@ teiso 是一組 Claude Code 的 agent skill，讓 coding agent 以專案文件�
 | `teiso:propose` | 動手前說明要做什麼並請開發者核准，也可用來審查方案 |
 | `teiso:amend` | 把需求寫進專案文件 |
 | `teiso:write-docs` | 撰寫文件：選範本、決定章節、寫得白話精簡 |
-| `teiso:build` | 依文件實作 code 與測試 |
+| `teiso:plan` | 實作前推導實作規格，把工作拆成可逐一驗證的小任務 |
+| `teiso:build` | 依文件與任務實作 code 與測試 |
 | `teiso:verify` | 合併前檢查文件與實作是否一致 |
 | `teiso:tidy` | 整理文件的結構與文字，不改變內容 |
 | `teiso:adr` | 記錄決策理由與被捨棄的替代方案 |
@@ -60,7 +61,8 @@ teiso 是一組 Claude Code 的 agent skill，讓 coding agent 以專案文件�
 | 項目 | 說明 |
 |---|---|
 | agent 指令檔中的一行標記 | 寫在 `CLAUDE.md` 或 `AGENTS.md`，表示專案採用 teiso |
-| `.teiso/` | 跨 session 的工作暫存，已加入 `.gitignore`，不入庫 |
+| `.teiso/branches/` | 跨 session 的工作暫存，已加入 `.gitignore`，不入庫 |
+| `.teiso/changes/` | 開發紀錄：每次變更講定的決定與實作規格，入庫 |
 
 `init` 不建立 `docs/` 或其他空殼文件；既有專案也不回補文件，之後隨變更逐步補上。專案文件的建議架構見[指南的「專案文件架構」](skills/canon/guide.md#專案文件架構)，範本與寫法見 [`teiso:write-docs`](skills/write-docs/SKILL.md)。
 
