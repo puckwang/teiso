@@ -9,7 +9,7 @@
 ## Active Technologies
 
 - Markdown：Agent Skills 格式的 `SKILL.md` (YAML frontmatter＋內文)
-- Claude Code plugin：manifest 在 `.claude-plugin/plugin.json`，版本 0.3.0；經 marketplace `puckwang/puck-orbit` 發布，升版時同步更新該處的版本
+- Claude Code plugin：manifest 在 `.claude-plugin/plugin.json`，版本 0.4.0；經 marketplace `puckwang/puck-orbit` 發布，升版時同步更新該處的版本
 
 ## Project Structure
 
@@ -20,7 +20,7 @@
 | `skills/canon/` | 憲法 (`SKILL.md`) 與指南 (`guide.md`) |
 | `skills/write-docs/` | 撰寫文件的 skill：自寫範本 (`templates/`) 與 The Good Docs Project 的原檔 (`good-docs/`) |
 | `skills/propose/` | 提案的 skill：範本 (`template.md`) 與範例 (`example.md`) |
-| `skills/<名稱>/SKILL.md` | 其餘 skill：`init`、`amend`、`write-docs`、`build`、`verify`、`tidy`、`adr` |
+| `skills/<名稱>/SKILL.md` | 其餘 skill：`init`、`amend`、`write-docs`、`plan`、`build`、`verify`、`tidy`、`adr` |
 | `CHANGELOG.md`、`CHANGELOG.zh-tw.md` | 各版本的變更 (英文、台灣中文，內容需一致) |
 | `RELEASING.md` | 發佈新版本的步驟 |
 | `LICENSE`、`NOTICE` | Apache-2.0 授權條款與著作權聲明 |

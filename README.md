@@ -37,8 +37,8 @@ See the [constitution](skills/canon/SKILL.md) for the full text and the [guide](
 The developer picks a review mode for each change:
 
 ```text
-Review first: amend ─▶ human reviews docs ─▶ build ─▶ verify ─▶ merge
-Review after: amend ─▶ build ─▶ verify ─▶ human reviews docs and code ─▶ merge
+Review first: amend ─▶ human reviews docs ─▶ plan ─▶ build ─▶ verify ─▶ merge
+Review after: amend ─▶ plan ─▶ build ─▶ verify ─▶ human reviews docs and code ─▶ merge
 ```
 
 When a change touches the architecture or has more than one reasonable approach, `propose` runs before `amend`: the developer approves the design before the docs change. Paths for bug fixes, refactoring, corrections and doc cleanup are in the guide's [流程 (workflow)](skills/canon/guide.md#流程) section.
@@ -52,7 +52,8 @@ When a change touches the architecture or has more than one reasonable approach,
 | `teiso:propose` | Explains the plan and asks the developer to approve it; also reviews a proposal |
 | `teiso:amend` | Writes a requirement into the project docs |
 | `teiso:write-docs` | Writes docs: picks a template and sections, keeps the prose plain and short |
-| `teiso:build` | Implements code and tests from the docs |
+| `teiso:plan` | Derives the implementation spec and breaks the work into small tasks, each verifiable on its own |
+| `teiso:build` | Implements code and tests from the docs and tasks |
 | `teiso:verify` | Checks that docs and implementation agree before merging |
 | `teiso:tidy` | Restructures and edits docs without changing what they say |
 | `teiso:adr` | Records the reasons for a decision and the rejected alternatives |
@@ -62,7 +63,8 @@ When a change touches the architecture or has more than one reasonable approach,
 | Item | Description |
 |---|---|
 | One marker line in the agent instruction file | In `CLAUDE.md` or `AGENTS.md`, stating that the project uses teiso |
-| `.teiso/` | Scratch space shared across sessions; added to `.gitignore`, never committed |
+| `.teiso/branches/` | Scratch space shared across sessions; added to `.gitignore`, never committed |
+| `.teiso/changes/` | Change records: the decisions and implementation specs settled for each change; committed |
 
 `init` creates no `docs/` or empty placeholder docs, and adds no docs to an existing project retroactively; docs grow with each change. The recommended doc layout is in the guide's [專案文件架構 (project doc layout)](skills/canon/guide.md#專案文件架構) section; templates and writing rules are in [`teiso:write-docs`](skills/write-docs/SKILL.md).
 

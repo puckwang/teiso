@@ -9,6 +9,19 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-08
+### Added
+- 新增 `teiso:plan`：實作前以第一性原則推導實作規格，以分而治之把工作拆到每個任務一句話說得完、一個測試驗得完。變更、修 bug、重構都先走 plan 再 build
+- 新增開發紀錄 (`.teiso/changes/<分支>.md`，入庫)：開發者講定的決定、實作規格與 agent 自行決定的細項，講定當下逐條記下。`teiso:plan` 與 `teiso:build` 以它為依據，`teiso:build` 完成時與 `teiso:verify` 逐條核對並回報；合併後不再修改
+- 指南新增「方法」(第一性原則、分而治之)，`teiso:propose` 與 `teiso:plan` 共用
+- 指南明定以後也要遵守的決定寫在哪裡：架構、功能、安全文件、ADR，或 agent 指令檔的對應段落；講定的當下就寫，不等到實作完成
+- 開發文件範本新增「慣例」段落
+### Changed
+- **不相容**：`.gitignore` 改為只忽略 `.teiso/branches/`。已導入的專案重新執行 `teiso:init`，或手動把 `.teiso/` 改成 `.teiso/branches/`
+- 憲法：第 6、8、9 條與名詞表加入開發紀錄；第 6 條明定開發紀錄不是之後變更的依據
+- `teiso:build` 改為依 `tasks.md` 一次做一個任務，跑完該任務的驗證才打勾
+- `teiso:propose`：回答「要你決定」或附帶條件通過時，先記下答案並改 Propose，才記為通過
+
 ## [0.3.0] - 2026-12-07
 ### Added
 - 新增英文 README，原本的中文 README 移到 `README.zh-tw.md` (#5)
@@ -30,7 +43,8 @@
 - 首次發布：憲法與指南 (`teiso:canon`)，以及 `init`、`amend`、`write-docs`、`build`、`verify`、`tidy`、`adr` 七個 skill (#2)
 - `teiso:write-docs` 收錄 The Good Docs Project 的 18 個範本 (#2)
 
-[Unreleased]: https://github.com/puckwang/teiso/compare/0.3.0...HEAD
+[Unreleased]: https://github.com/puckwang/teiso/compare/0.4.0...HEAD
+[0.4.0]: https://github.com/puckwang/teiso/compare/0.3.0...0.4.0
 [0.3.0]: https://github.com/puckwang/teiso/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/puckwang/teiso/compare/0.1.0...0.2.0
 [0.1.0]: https://github.com/puckwang/teiso/releases/tag/0.1.0
