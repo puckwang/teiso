@@ -28,7 +28,7 @@ Run `/teiso:init` in the project you want to adopt teiso, then describe changes 
 | Docs are the constitution | Code must not contradict the project docs |
 | Always in sync | On the main branch the docs always match the implementation; when one side changes, the other changes on the same branch |
 | No separate spec | Requirements go straight into the project docs (`README.md`, `docs/`); humans and agents read the same files |
-| Concise | One fact in one place, tables and diagrams first, current state only |
+| Concise | One fact in one place, the form follows the content, current state only |
 
 See the [constitution](skills/canon/SKILL.md) for the full text and the [guide](skills/canon/guide.md) for practice.
 

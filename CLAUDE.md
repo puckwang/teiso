@@ -9,7 +9,7 @@
 ## Active Technologies
 
 - Markdown：Agent Skills 格式的 `SKILL.md` (YAML frontmatter＋內文)
-- Claude Code plugin：manifest 在 `.claude-plugin/plugin.json`，版本 0.4.0；經 marketplace `puckwang/puck-orbit` 發布，升版時同步更新該處的版本
+- Claude Code plugin：manifest 在 `.claude-plugin/plugin.json`，版本 0.5.0；經 marketplace `puckwang/puck-orbit` 發布，升版時同步更新該處的版本
 
 ## Project Structure
 
@@ -40,7 +40,7 @@
 
 - 憲法只存在於 `skills/canon/SKILL.md`；其餘 skill 以條號引用，不複述條文。
 - skill 之間以名稱 (`teiso:<名稱>`) 互相引用，不依賴其他 skill 的檔案路徑。
-- `SKILL.md` 保持精簡：一事一處、表格優先，刪掉後讀者沒有損失的句子就刪。
+- `SKILL.md` 保持精簡：一事一處、形式跟著內容走，刪掉後讀者沒有損失的句子就刪。
 - 修改憲法條文需經使用者核准，在 PR 描述的「待核准」段落列出。
 - 新增、移除或改名 skill 時，同步更新 `README.md` 與 `README.zh-tw.md` 的 skill 表。
 - 影響使用者的變更，在兩份 CHANGELOG 的 `[Unreleased]` 加條目；發佈依 `RELEASING.md`。
@@ -49,7 +49,7 @@
 ### 溝通
 
 - 使用台灣繁體中文；軟體工程專有名詞保留原文。
-- 長話短說；文不如圖，圖不如表。
+- 長話短說；形式跟著內容走：推理用句子，並列用條列，逐欄比對用表格，結構與流程用圖。
 - 需要使用者核准的事 (新套件、新的外部端點、花費)，在 PR 描述的「待核准」段落中明確列出。
 
 ### 檔案結構與品質
@@ -59,7 +59,7 @@
 - 盡量共用程式，避免複製貼上。
 - 程式完成需撰寫測試；計算類程式需以獨立驗算的精確數值測試，所有數值必須正確。
 - 容器設定檔命名為 `Containerfile` 或 `compose.yml`，不可相依於特定容器引擎 (Docker 或 Podman)。
-- 每次寫完程式，需依序執行 `/code-review`、`/security-review`、`/anthropic-skills:security-audit` 各一次，並修復所有中、高風險的問題，才可以建立 PR。PR 描述需列出三項審查的結果與修復紀錄；未修復的低風險問題需說明原因。
+- 每次寫完程式，需依序執行 `/code-review`、`/security-review`、`/security-audit` 各一次，並修復所有中、高風險的問題，才可以建立 PR。PR 描述需列出三項審查的結果與修復紀錄；未修復的低風險問題需說明原因。
 
 ### 依賴
 

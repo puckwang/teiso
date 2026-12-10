@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-10
+### Changed
+- Guide: the per-document limit drops from 1000 lines (buffer up to 1200) to 500 lines or 30 KB (buffer up to 600 lines or 36 KB), whichever is exceeded first. The size limit is new and catches table-heavy documents with wide lines; the `teiso:verify` check is renamed from "line count" to "length"
+- `teiso:write-docs`: the form now follows the content, and "keep comparable content in a table" is gone. Use a table only when several items are compared column by column; use a list when there is one column, one row, or mostly empty cells. Splitting one item into several rows with an empty first cell is replaced by `<br>` line breaks inside a cell
+- Constitution, article 9: "prefer diagrams and tables for structure, flow, state and comparison" becomes "the form follows the content: sentences for reasoning, lists for parallel items, tables for column-by-column comparison, diagrams for structure, flow and state"
+- `teiso:write-docs`: added limits of 40 characters per sentence and 3 sentences per paragraph, and a lead-in sentence before tables and lists
+
 ## [0.4.0] - 2026-12-08
 ### Added
 - Added `teiso:plan`: before implementing, derive the implementation spec from first principles and divide the work until each task fits in one sentence and one test. Changes, bug fixes and refactors now go through plan before build
@@ -43,7 +50,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - First release: the constitution and guide (`teiso:canon`) and seven skills: `init`, `amend`, `write-docs`, `build`, `verify`, `tidy`, `adr` (#2)
 - `teiso:write-docs` includes 18 templates from The Good Docs Project (#2)
 
-[Unreleased]: https://github.com/puckwang/teiso/compare/0.4.0...HEAD
+[Unreleased]: https://github.com/puckwang/teiso/compare/0.5.0...HEAD
+[0.5.0]: https://github.com/puckwang/teiso/compare/0.4.0...0.5.0
 [0.4.0]: https://github.com/puckwang/teiso/compare/0.3.0...0.4.0
 [0.3.0]: https://github.com/puckwang/teiso/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/puckwang/teiso/compare/0.1.0...0.2.0

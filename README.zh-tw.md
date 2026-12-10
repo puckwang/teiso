@@ -26,7 +26,7 @@ teiso 是一組 Claude Code 的 agent skill，讓 coding agent 以專案文件�
 | 文件即憲法 | code 不得抵觸專案文件 |
 | 永遠一致 | 主分支上的文件永遠等於實作；改一邊，另一邊在同一個分支內跟著改 |
 | 沒有另一套 spec | 需求直接改進專案文件 (`README.md`、`docs/`)，人類與 agent 讀同一份 |
-| 精簡 | 一事一處、圖表優先，只寫現況 |
+| 精簡 | 一事一處、形式跟著內容走，只寫現況 |
 
 完整條文見[憲法](skills/canon/SKILL.md)，作法見[指南](skills/canon/guide.md)。
 
