@@ -9,6 +9,13 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-10
+### Changed
+- 指南：單一文件的上限由 1000 行 (緩衝到 1200 行) 改為 500 行或 30 KB (緩衝到 600 行或 36 KB)，任一超過即適用。新增大小上限，抓表格多、每行很寬的文件；`teiso:verify` 的檢查項由「行數」改為「篇幅」
+- `teiso:write-docs`：呈現形式跟著內容走，不再要求「能對照的內容留在表格」。幾個項目要逐欄比對時才用表格；只有一欄、只有一列或儲存格多半留空時改成條列。移除「同一項拆成幾列、後面幾列第一格留空」的作法，改為儲存格內用 `<br>` 換行
+- 憲法第 9 條：「結構、流程、狀態、比較優先用圖表」改為「形式跟著內容走：推理用句子，並列用條列，逐欄比對用表格，結構、流程與狀態用圖」
+- `teiso:write-docs`：新增句子 40 字、段落 3 句的上限，以及表格與條列之前的引導句
+
 ## [0.4.0] - 2026-12-08
 ### Added
 - 新增 `teiso:plan`：實作前以第一性原則推導實作規格，以分而治之把工作拆到每個任務一句話說得完、一個測試驗得完。變更、修 bug、重構都先走 plan 再 build
@@ -43,7 +50,8 @@
 - 首次發布：憲法與指南 (`teiso:canon`)，以及 `init`、`amend`、`write-docs`、`build`、`verify`、`tidy`、`adr` 七個 skill (#2)
 - `teiso:write-docs` 收錄 The Good Docs Project 的 18 個範本 (#2)
 
-[Unreleased]: https://github.com/puckwang/teiso/compare/0.4.0...HEAD
+[Unreleased]: https://github.com/puckwang/teiso/compare/0.5.0...HEAD
+[0.5.0]: https://github.com/puckwang/teiso/compare/0.4.0...0.5.0
 [0.4.0]: https://github.com/puckwang/teiso/compare/0.3.0...0.4.0
 [0.3.0]: https://github.com/puckwang/teiso/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/puckwang/teiso/compare/0.1.0...0.2.0
