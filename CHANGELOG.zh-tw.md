@@ -9,6 +9,11 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-26
+### Added
+- 指南新增「畫面」：依序以專案的設計規範、`ui-design-rules` 為依據。沒裝時請開發者安裝，不裝就依開發者的慣例。`teiso:propose`、`teiso:plan`、`teiso:build` 與 `teiso:verify` 改到畫面時都依它做
+- 專案文件架構新增 `docs/design.md` (畫面怎麼設計)
+
 ## [0.6.0] - 2026-12-26
 ### Changed
 - `teiso:propose`：段落、順序與篇幅改由 agent 依主題安排，只規定必須做到的事。移除 100 行上限、範本與範例
@@ -57,7 +62,8 @@
 - 首次發布：憲法與指南 (`teiso:canon`)，以及 `init`、`amend`、`write-docs`、`build`、`verify`、`tidy`、`adr` 七個 skill (#2)
 - `teiso:write-docs` 收錄 The Good Docs Project 的 18 個範本 (#2)
 
-[Unreleased]: https://github.com/puckwang/teiso/compare/0.6.0...HEAD
+[Unreleased]: https://github.com/puckwang/teiso/compare/0.7.0...HEAD
+[0.7.0]: https://github.com/puckwang/teiso/compare/0.6.0...0.7.0
 [0.6.0]: https://github.com/puckwang/teiso/compare/0.5.0...0.6.0
 [0.5.0]: https://github.com/puckwang/teiso/compare/0.4.0...0.5.0
 [0.4.0]: https://github.com/puckwang/teiso/compare/0.3.0...0.4.0

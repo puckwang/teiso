@@ -76,8 +76,9 @@ teiso depends on no other plugin. It uses these when installed and works without
 |---|---|---|
 | [`concise`](https://github.com/puckwang/puck-orbit/tree/master/plugins/concise) | Keeps docs short: what to cut and what must stay | `/plugin install concise@puck-orbit` |
 | [`figdoc`](https://github.com/puckwang/figdoc-skill) | Shows a `teiso:propose` proposal as an HTML page with text and diagrams | `/plugin install figdoc@puck-orbit` |
+| [`ui-design-rules`](https://github.com/puckwang/puck-orbit/tree/master/plugins/ui-design-rules) | Design rules and a review process for changes to the UI. If it is missing, the agent asks you to install it; if you decline, it follows your conventions | `/plugin install ui-design-rules@puck-orbit` |
 
-A project's own writing rules take precedence.
+A project's own writing rules and design guidelines take precedence.
 
 ## License
 

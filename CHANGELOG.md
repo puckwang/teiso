@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-26
+### Added
+- Guide: added a "畫面" (UI) section. UI work follows the project's own design guidelines first, then `ui-design-rules`. If that plugin is missing, the agent asks the developer to install it, and follows the developer's conventions if they decline. `teiso:propose`, `teiso:plan`, `teiso:build` and `teiso:verify` all use this section when the UI changes
+- Project doc layout: added `docs/design.md` (how the UI is designed)
+
 ## [0.6.0] - 2026-12-26
 ### Changed
 - `teiso:propose`: the agent now arranges sections, order and length to suit the topic, and only the must-haves are fixed. The 100-line limit, the template and the example are gone
@@ -57,7 +62,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - First release: the constitution and guide (`teiso:canon`) and seven skills: `init`, `amend`, `write-docs`, `build`, `verify`, `tidy`, `adr` (#2)
 - `teiso:write-docs` includes 18 templates from The Good Docs Project (#2)
 
-[Unreleased]: https://github.com/puckwang/teiso/compare/0.6.0...HEAD
+[Unreleased]: https://github.com/puckwang/teiso/compare/0.7.0...HEAD
+[0.7.0]: https://github.com/puckwang/teiso/compare/0.6.0...0.7.0
 [0.6.0]: https://github.com/puckwang/teiso/compare/0.5.0...0.6.0
 [0.5.0]: https://github.com/puckwang/teiso/compare/0.4.0...0.5.0
 [0.4.0]: https://github.com/puckwang/teiso/compare/0.3.0...0.4.0

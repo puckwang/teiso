@@ -74,8 +74,9 @@ teiso 不依賴其他 plugin。下列 plugin 有裝時會一併使用，沒裝�
 |---|---|---|
 | [`concise`](https://github.com/puckwang/puck-orbit/tree/master/plugins/concise) | 把文件寫得簡單扼要：哪些字該刪、哪些內容不能刪 | `/plugin install concise@puck-orbit` |
 | [`figdoc`](https://github.com/puckwang/figdoc-skill) | 把 `teiso:propose` 的提案呈現成有圖有文的 HTML 頁面 | `/plugin install figdoc@puck-orbit` |
+| [`ui-design-rules`](https://github.com/puckwang/puck-orbit/tree/master/plugins/ui-design-rules) | 改到畫面時的設計規則與檢查流程。沒裝時 agent 會請你安裝；不裝就依你的慣例做 | `/plugin install ui-design-rules@puck-orbit` |
 
-專案有自己的寫作規則時，以專案的規則為準。
+專案有自己的寫作規則或設計規範時，以專案的為準。
 
 ## 授權
 
