@@ -9,7 +9,7 @@
 ## Active Technologies
 
 - Markdown：Agent Skills 格式的 `SKILL.md` (YAML frontmatter＋內文)
-- Claude Code plugin：manifest 在 `.claude-plugin/plugin.json`，版本 0.6.0；經 marketplace `puckwang/puck-orbit` 發布，升版時同步更新該處的版本
+- Claude Code plugin：manifest 在 `.claude-plugin/plugin.json`，版本 0.7.0；經 marketplace `puckwang/puck-orbit` 發布，升版時同步更新該處的版本
 
 ## Project Structure
 

@@ -26,6 +26,7 @@
 | 錯誤碼代表什麼 | `docs/errors.md` | `docs/api.md` |
 | 有哪些命令 (CLI 類專案) | `docs/cli.md` | README |
 | 有哪些設定 | `docs/configuration.md` | README |
+| 畫面怎麼設計 | `docs/design.md` | README |
 | 怎麼部署 | `docs/deployment.md` | README |
 | 怎麼維運 | `docs/operations.md` | 部署文件 |
 | 例行或緊急作業怎麼做 | `docs/runbooks/<任務>.md` | 維運文件 |
@@ -88,6 +89,17 @@
 | 分而治之 | 把問題拆成可以各自決定、各自驗證的子問題，遞迴拆到最小；子問題之間的相依寫明 | Propose：每個子問題能獨立選方案；plan：每個任務一句話說得完、一個測試或檢查驗得完 |
 
 需求模糊到無法推導時，先問開發者，不猜。
+
+## 畫面
+
+設計、修改或檢查網頁與 App 的畫面 (含介面文字) 時，依序找依據，前面的優先：
+
+1. 專案的設計規範，例如 `docs/design.md`，以及既有的共用元件。
+2. `ui-design-rules` skill：專案沒寫到的部分依它做，並走它的檢查流程。
+3. 沒有 `ui-design-rules` 時，請開發者安裝：`/plugin install ui-design-rules@puck-orbit` (第一次使用先執行 `/plugin marketplace add puckwang/puck-orbit`)。每個分支只問一次，回覆記在 `tasks.md`；裝好後依第 2 項。
+4. 開發者不安裝或無法回覆時，依開發者的慣例：既有畫面的版面、用語與操作方式，以及開發者說過的偏好。實際打開畫面檢查，並在回報寫明沒有用 `ui-design-rules`。
+
+開發者對畫面的修正若以後也要遵守，寫進專案的設計規範 (下方「開發紀錄」)。
 
 ## 分支
 
@@ -188,6 +200,7 @@ Propose：已通過
 | 外部可觀察的事項 | 對應的功能文件，或跨功能的共用文件 (設定、錯誤碼、API) (第 2 條) |
 | 安全邊界 | `docs/security.md`，拆出前寫在架構 |
 | 有被捨棄的替代方案，以後可能有人想改回去 | ADR (`teiso:adr`)，規則本身照上下列寫進對應位置 |
+| 畫面的設計規則 | `docs/design.md`，拆出前寫在 README |
 | 開發規則 | 有 agent 指令檔 (`CLAUDE.md`、`AGENTS.md`) 時寫進它的規則段落，見下表；沒有時寫進 `docs/development.md` 的「慣例」(拆出前寫在 README) |
 | 文件的寫法 | 有 `docs/style-guide.md` 時寫進它；沒有時同開發規則，寫進「溝通」段落 |
 
