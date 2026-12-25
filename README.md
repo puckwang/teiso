@@ -75,6 +75,7 @@ teiso depends on no other plugin. It uses these when installed and works without
 | Plugin | Purpose | Install |
 |---|---|---|
 | [`concise`](https://github.com/puckwang/puck-orbit/tree/master/plugins/concise) | Keeps docs short: what to cut and what must stay | `/plugin install concise@puck-orbit` |
+| [`figdoc`](https://github.com/puckwang/figdoc-skill) | Shows a `teiso:propose` proposal as an HTML page with text and diagrams | `/plugin install figdoc@puck-orbit` |
 
 A project's own writing rules take precedence.
 
