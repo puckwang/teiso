@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-26
+### Changed
+- `teiso:propose`: the agent now arranges sections, order and length to suit the topic, and only the must-haves are fixed. The 100-line limit, the template and the example are gone
+- `teiso:propose`: with `figdoc` installed, the proposal is shown as an HTML page; without it, in the most readable way the environment offers, and pasted into the chat only as a last resort
+- `teiso:propose`: the opening is now a "Summary" (摘要) section: one sentence on what changes, then one line per key point. The decisions section is renamed from 要你決定 to 需要你決定 ("needs your decision")
+- `teiso:propose`: when something users can see changes, the proposal shows the actual screen, command or response, and offers 2 to 3 options when more than one approach is reasonable
+
 ## [0.5.0] - 2026-12-10
 ### Changed
 - Guide: the per-document limit drops from 1000 lines (buffer up to 1200) to 500 lines or 30 KB (buffer up to 600 lines or 36 KB), whichever is exceeded first. The size limit is new and catches table-heavy documents with wide lines; the `teiso:verify` check is renamed from "line count" to "length"
@@ -50,7 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - First release: the constitution and guide (`teiso:canon`) and seven skills: `init`, `amend`, `write-docs`, `build`, `verify`, `tidy`, `adr` (#2)
 - `teiso:write-docs` includes 18 templates from The Good Docs Project (#2)
 
-[Unreleased]: https://github.com/puckwang/teiso/compare/0.5.0...HEAD
+[Unreleased]: https://github.com/puckwang/teiso/compare/0.6.0...HEAD
+[0.6.0]: https://github.com/puckwang/teiso/compare/0.5.0...0.6.0
 [0.5.0]: https://github.com/puckwang/teiso/compare/0.4.0...0.5.0
 [0.4.0]: https://github.com/puckwang/teiso/compare/0.3.0...0.4.0
 [0.3.0]: https://github.com/puckwang/teiso/compare/0.2.0...0.3.0

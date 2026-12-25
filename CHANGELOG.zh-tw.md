@@ -9,6 +9,13 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-26
+### Changed
+- `teiso:propose`：段落、順序與篇幅改由 agent 依主題安排，只規定必須做到的事。移除 100 行上限、範本與範例
+- `teiso:propose`：有安裝 `figdoc` 時，提案以圖文頁呈現；沒有時改用環境中最好讀的方式，都沒有才貼在對話中
+- `teiso:propose`：開頭改為「摘要」段落，先用一句話寫改成什麼，其他要點各一行。「要你決定」改名為「需要你決定」
+- `teiso:propose`：使用者看得到的東西有變時，要展示實際的畫面、命令或回應；有兩種以上合理做法時，給 2 到 3 個讓開發者選
+
 ## [0.5.0] - 2026-12-10
 ### Changed
 - 指南：單一文件的上限由 1000 行 (緩衝到 1200 行) 改為 500 行或 30 KB (緩衝到 600 行或 36 KB)，任一超過即適用。新增大小上限，抓表格多、每行很寬的文件；`teiso:verify` 的檢查項由「行數」改為「篇幅」
@@ -50,7 +57,8 @@
 - 首次發布：憲法與指南 (`teiso:canon`)，以及 `init`、`amend`、`write-docs`、`build`、`verify`、`tidy`、`adr` 七個 skill (#2)
 - `teiso:write-docs` 收錄 The Good Docs Project 的 18 個範本 (#2)
 
-[Unreleased]: https://github.com/puckwang/teiso/compare/0.5.0...HEAD
+[Unreleased]: https://github.com/puckwang/teiso/compare/0.6.0...HEAD
+[0.6.0]: https://github.com/puckwang/teiso/compare/0.5.0...0.6.0
 [0.5.0]: https://github.com/puckwang/teiso/compare/0.4.0...0.5.0
 [0.4.0]: https://github.com/puckwang/teiso/compare/0.3.0...0.4.0
 [0.3.0]: https://github.com/puckwang/teiso/compare/0.2.0...0.3.0

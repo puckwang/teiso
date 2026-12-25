@@ -31,7 +31,7 @@ description: 把需求寫進專案文件：新增、修改或移除行為與架�
 
 1. 還沒有通過的 Propose 時，先走 `teiso:propose`，通過後回到這裡。
 2. 到步驟 4 改文件；Propose 有「文件落點」時依它。
-3. Propose 的「要你決定」與「我選的作法」中有被捨棄的替代方案時，用 `teiso:adr` 記錄。
+3. Propose 中有被捨棄的替代方案時，用 `teiso:adr` 記錄。
 
 ## 4. 修改文件
 
